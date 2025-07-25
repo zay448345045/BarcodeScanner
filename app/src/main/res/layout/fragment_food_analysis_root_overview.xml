@@ -25,12 +25,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
+            <!-- Shop Information -->
+            <FrameLayout
+                android:id="@+id/fragment_food_analysis_root_overview_shop_frame_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/fragment_food_analysis_root_overview_overview_frame_layout" />
+
             <!-- Product Quality -->
             <FrameLayout
                 android:id="@+id/fragment_food_analysis_root_overview_quality_entitled_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/fragment_food_analysis_root_overview_overview_frame_layout">
+                android:layout_below="@id/fragment_food_analysis_root_overview_shop_frame_layout">
 
                 <TextView
                     android:id="@+id/fragment_food_analysis_root_overview_quality_entitled_text_view"

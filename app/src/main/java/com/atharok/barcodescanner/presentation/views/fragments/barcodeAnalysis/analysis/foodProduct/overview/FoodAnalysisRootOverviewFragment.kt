@@ -36,6 +36,7 @@ import com.atharok.barcodescanner.domain.entity.product.foodProduct.NovaGroup
 import com.atharok.barcodescanner.domain.entity.product.foodProduct.Nutriscore
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.BarcodeAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.about.BarcodeAboutOverviewFragment
+import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.analysis.shop.ShopAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.templates.ProductOverviewFragment
 import org.koin.android.ext.android.get
 
@@ -63,6 +64,7 @@ class FoodAnalysisRootOverviewFragment : BarcodeAnalysisFragment<FoodBarcodeAnal
         configureProductOverviewFragment(analysis)
         applyFragment(viewBinding.fragmentFoodAnalysisRootOverviewVeggieAnalysisFrameLayout.id, FoodAnalysisVeggieFragment::class, arguments)
         configureQuality(analysis)
+        configureShopAnalysisFragment(analysis)
         configureDetails(analysis)
         configureBarcodeAboutOverviewFragment()
     }
@@ -175,6 +177,13 @@ class FoodAnalysisRootOverviewFragment : BarcodeAnalysisFragment<FoodBarcodeAnal
     }
 
     // ---- Barcode ----
+
+    private fun configureShopAnalysisFragment(analysis: FoodBarcodeAnalysis) {
+        applyFragment(
+            containerViewId = viewBinding.fragmentFoodAnalysisRootOverviewShopFrameLayout.id,
+            fragment = ShopAnalysisFragment.newInstance(analysis)
+        )
+    }
 
     private fun configureBarcodeAboutOverviewFragment() = applyFragment(
         containerViewId = viewBinding.fragmentFoodAnalysisRootOverviewBarcodeAboutOverviewFrameLayout.id,

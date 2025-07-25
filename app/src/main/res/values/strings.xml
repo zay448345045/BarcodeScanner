@@ -133,6 +133,8 @@
     <!-- Food Beauty and Pet Food Product -->
     <string name="overview_tab_label">Overview</string>
     <string name="ingredients_label">Ingredients</string>
+    <string name="shop_tab_label">Shop</string>
+    <string name="shop_data_unavailable">Shop data is not available for this product</string>
     <string name="nutrition_facts_tab_label">Nutrition</string>
     <!-- Overview -->
     <string name="quality_label">Product quality</string>
@@ -478,6 +480,7 @@
     <string name="base_api_musicbrainz_url">https://musicbrainz.org/ws/2/</string>
     <string name="base_api_cover_art_archive_url">https://coverartarchive.org/</string>
     <string name="base_api_open_library_url">https://openlibrary.org</string>
+    <string name="base_api_shop_url">https://api.shop.mlop.ai/</string>
     <!-- URL Engines -->
     <string name="search_engine_google_url">https://www.google.com/search?q=%1$s</string>
     <string name="search_engine_bing_url">https://www.bing.com/search?q=%1$s</string>

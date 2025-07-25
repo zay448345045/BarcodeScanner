@@ -15,11 +15,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <!-- Shop Analysis -->
+        <FrameLayout
+            android:id="@+id/fragment_product_analysis_shop_frame_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
         <!-- Product Information API -->
         <FrameLayout
             android:id="@+id/fragment_product_analysis_search_api_entitled_layout"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_below="@id/fragment_product_analysis_shop_frame_layout">
 
             <TextView
                 android:id="@+id/fragment_product_analysis_product_search_api_entitled_text_view"
