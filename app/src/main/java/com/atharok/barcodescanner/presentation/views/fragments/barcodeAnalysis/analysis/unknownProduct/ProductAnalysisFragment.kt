@@ -31,6 +31,7 @@ import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.atharok.barcodescanner.R
 import com.atharok.barcodescanner.common.extensions.fixAnimateLayoutChangesInNestedScroll
 import com.atharok.barcodescanner.common.utils.BARCODE_ANALYSIS_KEY
@@ -44,6 +45,7 @@ import com.atharok.barcodescanner.domain.entity.barcode.BarcodeType
 import com.atharok.barcodescanner.presentation.views.activities.BarcodeAnalysisActivity
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.BarcodeAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.about.BarcodeAboutOverviewFragment
+import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.analysis.shop.ShopAnalysisFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.koin.android.ext.android.get
 
@@ -99,6 +101,7 @@ class ProductAnalysisFragment : BarcodeAnalysisFragment<UnknownProductBarcodeAna
 
         viewBinding.fragmentProductAnalysisOuterView.fixAnimateLayoutChangesInNestedScroll()
 
+        configureShopAnalysisFragment()
         configureBarcodeAboutOverviewFragment()
 
         analysis.apiError.let { apiError ->
@@ -120,6 +123,12 @@ class ProductAnalysisFragment : BarcodeAnalysisFragment<UnknownProductBarcodeAna
     private fun configureBarcodeAboutOverviewFragment() = applyFragment(
         containerViewId = viewBinding.fragmentProductAnalysisBarcodeAboutOverviewFrameLayout.id,
         fragmentClass = BarcodeAboutOverviewFragment::class,
+        args = arguments
+    )
+
+    private fun configureShopAnalysisFragment() = applyFragment(
+        containerViewId = viewBinding.fragmentProductAnalysisShopFrameLayout.id,
+        fragmentClass = ShopAnalysisFragment::class,
         args = arguments
     )
 

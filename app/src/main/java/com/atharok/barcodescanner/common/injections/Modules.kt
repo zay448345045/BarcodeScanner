@@ -38,6 +38,7 @@ import com.atharok.barcodescanner.data.api.OpenBeautyFactsService
 import com.atharok.barcodescanner.data.api.OpenFoodFactsService
 import com.atharok.barcodescanner.data.api.OpenLibraryService
 import com.atharok.barcodescanner.data.api.OpenPetFoodFactsService
+import com.atharok.barcodescanner.data.api.ShopService
 import com.atharok.barcodescanner.data.database.AppDatabase
 import com.atharok.barcodescanner.data.database.BankDao
 import com.atharok.barcodescanner.data.database.BarcodeDao
@@ -71,6 +72,7 @@ import com.atharok.barcodescanner.data.repositories.InstalledAppsRepositoryImpl
 import com.atharok.barcodescanner.data.repositories.LabelsRepositoryImpl
 import com.atharok.barcodescanner.data.repositories.MusicProductRepositoryImpl
 import com.atharok.barcodescanner.data.repositories.PetFoodProductRepositoryImpl
+import com.atharok.barcodescanner.data.repositories.ShopProductRepositoryImpl
 import com.atharok.barcodescanner.data.shortcuts.DynamicShortcutsHandler
 import com.atharok.barcodescanner.domain.entity.barcode.Barcode
 import com.atharok.barcodescanner.domain.entity.barcode.BarcodeFormatDetails
@@ -105,6 +107,7 @@ import com.atharok.barcodescanner.domain.repositories.InstalledAppsRepository
 import com.atharok.barcodescanner.domain.repositories.LabelsRepository
 import com.atharok.barcodescanner.domain.repositories.MusicProductRepository
 import com.atharok.barcodescanner.domain.repositories.PetFoodProductRepository
+import com.atharok.barcodescanner.domain.repositories.ShopProductRepository
 import com.atharok.barcodescanner.domain.usecases.DatabaseBankUseCase
 import com.atharok.barcodescanner.domain.usecases.DatabaseBarcodeUseCase
 import com.atharok.barcodescanner.domain.usecases.DatabaseCustomUrlUseCase
@@ -402,6 +405,10 @@ val repositoryModule: Module = module {
         BookProductRepositoryImpl(get<OpenLibraryService>())
     }
 
+    single<ShopProductRepository> {
+        ShopProductRepositoryImpl(get<ShopService>())
+    }
+
     single<BarcodeRepository> {
         BarcodeRepositoryImpl(get<BarcodeDao>())
     }
@@ -487,6 +494,11 @@ val dataModule: Module = module {
     single<OpenLibraryService> {
         val baseUrl = androidContext().getString(R.string.base_api_open_library_url)
         createApiClient(androidContext(), baseUrl).create(OpenLibraryService::class.java)
+    }
+
+    single<ShopService> {
+        val baseUrl = androidContext().getString(R.string.base_api_shop_url)
+        createApiClient(androidContext(), baseUrl).create(ShopService::class.java)
     }
 
     single<AppDatabase> {
